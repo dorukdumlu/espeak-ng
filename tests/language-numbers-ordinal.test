@@ -41,3 +41,10 @@ test_phon tr "bi*indZ'i_! vE icindZ'i s@n'@f" "1. ve 2. sınıf" "list"
 test_phon tr "ja*@S'@ ytSyndZ'y oLa*'ak tam'amLad@" "Yarışı 3. olarak tamamladı."
 # a number at the end of the text is not an ordinal
 test_phon tr "s'@*ada b'ES" "Sırada 5."
+# ordinalBeforeCapital: an ordinal before a capital too, unless the number looks like a sentence end
+test_phon tr "ytSyndZ'y l'IJ icindZ'i dYnj'a savaS'@" "3. Lig 2. Dünya Savaşı" "before a capital"
+test_phon tr "pR'Ess
+ic'i b'in 'ytS
+'@sbn" "Press, 2003. ISBN" "a year before a capital"
+test_phon tr "sajf'a seks'En seks,End'WRt
+kajn'ak" "sayfa 80-84. Kaynak" "the end of a range before a capital"

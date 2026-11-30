@@ -704,7 +704,8 @@ static int CheckDotOrdinal(Translator *tr, char *word, char *word_end, WORD_TAB 
 		next_wtab_flags = wtab[1].flags;
 
 	if ((tr->langopts.numbers & NUM_ORDINAL_DOT) && ((word_end[0] == '.') || (wtab[0].flags & FLAG_HAS_DOT)) && !(next_wtab_flags & FLAG_NOSPACE)) {
-		if (roman || !(next_wtab_flags & FLAG_FIRST_UPPER)) {
+		// with ordinalBeforeCapital, ReadClause() has already ended the clause where the dot ends a sentence
+		if (roman || !(next_wtab_flags & FLAG_FIRST_UPPER) || tr->langopts.ordinal_before_capital) {
 			if (word_end[0] == '.')
 				utf8_in(&c2, &word_end[2]);
 			else

@@ -311,6 +311,7 @@ static Translator *NewTranslator(void)
 	tr->langopts.alt_alphabet_lang = L('e', 'n');
 	tr->langopts.roman_suffix = utf8_null;
 	tr->langopts.lowercase_sentence = false;
+	tr->langopts.ordinal_before_capital = false;
 
 	SetLengthMods(tr, 201);
 

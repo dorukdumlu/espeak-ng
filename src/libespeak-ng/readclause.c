@@ -485,6 +485,37 @@ static int CheckPhonemeMode(int option_phoneme_input, int phoneme_mode, int c1, 
     return phoneme_mode;
 }
 
+// With ordinalBeforeCapital, "<number>. <Capital>" is an ordinal ("3. Lig") unless the number looks like the end
+// of a sentence or of a reference. buf[0..ix) is the clause so far and ends with the digits of the number.
+// Not an ordinal: a year, 1000-2099 ("Press, 2003. ISBN"); a leading zero (dates, codes); the end of a range
+// ("5080-5084. Bibcode"); digits glued to the word before (":18.", "cm2."). At the start of the clause, after a
+// space, an opening bracket, a quote or '#', it is an ordinal.
+static bool OrdinalBeforeCapital(const char *buf, int ix)
+{
+	int start = ix;
+	while ((start > 0) && IsDigit09((unsigned char)buf[start-1]))
+		start--;
+
+	int n_digits = ix - start;
+	if ((n_digits == 0) || (n_digits > 4) || (buf[start] == '0'))
+		return false;
+	if (n_digits == 4) {
+		int value = atoi(&buf[start]);
+		if ((value >= 1000) && (value <= 2099))
+			return false;
+	}
+	if (start == 0)
+		return true;
+
+	unsigned char prev = buf[start-1];
+	if (prev == '-')
+		return false;
+	if ((start >= 3) && ((unsigned char)buf[start-3] == 0xe2) && ((unsigned char)buf[start-2] == 0x80) &&
+	    ((prev == 0x93) || (prev == 0x94)))
+		return false; // en dash or em dash
+	return isspace(prev) || (prev == '(') || (prev == '"') || (prev == '\'') || (prev == '#');
+}
+
 int ReadClause(Translator *tr, char *buf, short *charix, int *charix_top, int n_buf, int *tone_type, char *voice_change)
 {
 	/* Find the end of the current clause.
@@ -911,6 +942,8 @@ int ReadClause(Translator *tr, char *buf, short *charix, int *charix_top, int n_
 								is_end_clause = false; // Roman number followed by dot
 							else if (iswlower(c_next) || (c_next == '-')) // hyphen is needed for lang-hu (eg. 2.-kal)
 								is_end_clause = false; // only if followed by lower-case, (or if there is a XML tag)
+							else if (tr->langopts.ordinal_before_capital && iswupper(c_next) && OrdinalBeforeCapital(buf, ix))
+								is_end_clause = false; // "3. Lig"; numbers.c reads it as an ordinal
 						} 
 						if (iswlower(c_next) && tr->langopts.lowercase_sentence == false) {
 							// next word has no capital letter, this dot is probably from an abbreviation

@@ -27,6 +27,7 @@
   - [dictionary](#dictionary)
   - [dictrules](#dictrules)
   - [lowercaseSentence](#lowercaseSentence)
+  - [ordinalBeforeCapital](#ordinalBeforeCapital)
   - [replace](#replace)
   - [spellingStress](#spellingStress)
   - [stressOpt](#stressopt)
@@ -396,6 +397,16 @@ By default, a sentence end is detected if a period `.` is followed by an upperca
 When lowercaseSentence is set, a period followed by a lowercase letter is also handled as end of sentence.
 
 Note that other conditions, such as abbreviations, might override this setting.
+
+### ordinalBeforeCapital
+
+	ordinalBeforeCapital <no arguments>
+
+For languages that write ordinal numbers with a dot (`3.`). By default the dot is read as an ordinal indicator only
+when the next word starts with a lowercase letter; before an uppercase letter it ends the sentence. With
+ordinalBeforeCapital, `3. Lig` is read as an ordinal too, unless the number looks like the end of a sentence or of a
+reference: a year from 1000 to 2099, a number with a leading zero, the end of a range (`5080-5084.`), or digits
+written straight after another character (`:18.`, `cm2.`).
 
 
 ### replace

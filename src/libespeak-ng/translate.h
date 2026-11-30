@@ -541,6 +541,7 @@ typedef struct {
 	int lengthen_tonic;   // lengthen the tonic syllable
 	int suffix_add_e;      // replace a suffix (which has the SUFX_E flag) with this character
 	bool lowercase_sentence;	// when true, a period . causes a sentence stop even if next character is lowercase
+	bool ordinal_before_capital;	// with NUM_ORDINAL_DOT: "3. Lig" is an ordinal unless the number looks like a sentence end
 } LANGUAGE_OPTIONS;
 
 typedef struct {

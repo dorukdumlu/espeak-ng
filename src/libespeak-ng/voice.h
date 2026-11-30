@@ -107,6 +107,7 @@ typedef enum {
 
 	// these override defaults set by the translator
 	V_LOWERCASE_SENTENCE,
+	V_ORDINAL_BEFORE_CAPITAL,
 	V_WORDGAP,
 	V_INTONATION,
 	V_TUNES,
@@ -144,6 +145,7 @@ static const MNEM_TAB langopts_tab[] = {
 	{ "l_sonorant_min",   0x100+LOPT_SONORANT_MIN },
 	{ "lowercaseSentence",	V_LOWERCASE_SENTENCE },
 	{ "numbers",      V_NUMBERS },
+	{ "ordinalBeforeCapital",	V_ORDINAL_BEFORE_CAPITAL },
     { "spellingStress",    V_SPELLINGSTRESS },
     { "stressAdd",    V_STRESSADD },
     { "stressAmp",    V_STRESSAMP },

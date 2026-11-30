@@ -99,6 +99,10 @@ if (CheckTranslator(translator, langopts_tab, key) != 0) {
 			translator->langopts.lowercase_sentence = true;
 			break;
 			}
+		case V_ORDINAL_BEFORE_CAPITAL: {
+			translator->langopts.ordinal_before_capital = true;
+			break;
+		}
 		case V_SPELLINGSTRESS: {
 			translator->langopts.spelling_stress = true;
 			break;
