@@ -719,6 +719,28 @@ static int CheckDotOrdinal(Translator *tr, char *word, char *word_end, WORD_TAB 
 				if (word_end[0] == '.')
 					word_end[0] = ' ';
 
+				if ((roman == 0) && tr->langopts.ordinal_before_capital && (next_wtab_flags & FLAG_FIRST_UPPER) && IsAlpha(c2)) {
+					// a day before a month name ("27. Aralık 1912") or a page number before a reference
+					// identifier ("s. 110. ISBN", "78. Bibcode:1989...") is not an ordinal: these words have $alt
+					// in the _list file. Look up the word up to a colon (glued to the identifier) or an apostrophe
+					// (before a suffix: "Aralık'ta"). Only the dictionary is read: TranslateWord() would leave state
+					// behind that adds a pause after the ordinal ("3. Lig'e"), and Lookup() drops the flags of an
+					// entry that has no phonemes.
+					char next_word[N_WORD_BYTES];
+					unsigned int n = 0;
+					next_word[n++] = ' ';
+					for (const char *p = &word_end[2]; *p && (*p != ' ') && (*p != ':') && (*p != '\'') && (n < sizeof(next_word) - 2); p++)
+						next_word[n++] = *p;
+					next_word[n++] = ' ';
+					next_word[n] = 0;
+					char next_ph[N_WORD_PHONEMES];
+					unsigned int next_flags[2] = { 0, 0 };
+					char *next_ptr = &next_word[1];
+					LookupDictList(tr, &next_ptr, next_ph, next_flags, 0, NULL, 0);
+					if (next_flags[0] & FLAG_ALT_TRANS)
+						ordinal = 0;
+				}
+
 				if ((roman == 0) && (tr->translator_name == L('h', 'u'))) {
 					// lang=hu don't treat dot as ordinal indicator if the next word is a month name ($alt). It may have a suffix.
 					nextflags = 0;

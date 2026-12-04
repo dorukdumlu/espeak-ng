@@ -48,3 +48,6 @@ ic'i b'in 'ytS
 '@sbn" "Press, 2003. ISBN" "a year before a capital"
 test_phon tr "sajf'a seks'En seks,End'WRt
 kajn'ak" "sayfa 80-84. Kaynak" "the end of a range before a capital"
+test_phon tr "jiRm,ijed'i 'a*aL@k b'in d'okuzj'yz 'onici" "27. Aralık 1912" "a day before a month name"
+test_phon tr "sajf'a j'yz 'on '@sbn" "sayfa 110. ISBN" "a page number before ISBN"
+test_phon tr "jetm,iSsec'Iz bIbdZod'E b'in d'okuzj'yz seks,End'okuz" "78. Bibcode:1989" "a page number before Bibcode:"

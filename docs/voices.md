@@ -406,7 +406,9 @@ For languages that write ordinal numbers with a dot (`3.`). By default the dot i
 when the next word starts with a lowercase letter; before an uppercase letter it ends the sentence. With
 ordinalBeforeCapital, `3. Lig` is read as an ordinal too, unless the number looks like the end of a sentence or of a
 reference: a year from 1000 to 2099, a number with a leading zero, the end of a range (`5080-5084.`), or digits
-written straight after another character (`:18.`, `cm2.`).
+written straight after another character (`:18.`, `cm2.`). A number before a word that has the `$alt` attribute in
+the language's `_list` file is read as a cardinal, without a pause: Turkish uses it for month names (`27. Aralık
+1912`) and reference identifiers (`s. 110. ISBN`, `78. Bibcode:...`).
 
 
 ### replace

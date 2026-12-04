@@ -148,6 +148,25 @@ _2Co	icijyzyndZ'y
 _0M1o	binindZ'i
 _1M1o	binindZ'i
 
+// with ordinalBeforeCapital, "<number>. <word>" is not an ordinal if the word has $alt:
+// a day before a month name ("27. Aralık 1912") and a page number before a reference identifier ("s. 110. ISBN")
+ocak	$alt
+şubat	$alt
+mart	$alt
+nisan	$alt
+mayıs	$alt
+haziran	$alt
+temmuz	$alt
+ağustos	$alt
+eylül	$alt
+ekim	$alt
+kasım	$alt
+aralık	$alt
+ısbn	$alt
+ıssn	$alt
+oclc	$alt
+pmıd	$alt
+bibcode	$alt
 
 // Abbreviations
 ab	$abbrev $only
